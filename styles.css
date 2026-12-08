@@ -1405,35 +1405,3 @@ section {
     height: 66px;
   }
 }
-
-
-
-/* =========================================
-   UKURAN LOGO XL HOME
-   ========================================= */
-
-.nav-wrap {
-  min-height: 116px;
-}
-
-.site-header .brand-logo {
-  display: block;
-  width: auto !important;
-  height: 100px !important;
-  max-height: none !important;
-  max-width: 240px !important;
-  object-fit: contain;
-  flex: 0 0 auto;
-}
-
-/* Penyesuaian untuk HP dan tablet */
-@media (max-width: 800px) {
-  .nav-wrap {
-    min-height: 106px;
-  }
-
-  .site-header .brand-logo {
-    height: 90px !important;
-    max-width: 210px !important;
-  }
-}
