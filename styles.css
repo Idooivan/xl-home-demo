@@ -1409,7 +1409,7 @@ section {
   display: block;
   left: 50%;
   top: 50%;
-  width: 440px !important;
+  width: 400px !important;
   height: auto !important;
   max-width: none !important;
   max-height: none !important;
@@ -1431,6 +1431,6 @@ section {
   }
 
   .site-header .brand-logo {
-    width: 360px !important;
+    width: 330px !important;
   }
 }
