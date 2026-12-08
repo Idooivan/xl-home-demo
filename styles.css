@@ -842,13 +842,22 @@ section {
   right: 18px;
   bottom: 18px;
   z-index: 90;
-  padding: 13px 16px;
-  border-radius: 50px;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
   background: #08bd86;
-  color: #003c35;
+  color: #ffffff;
   text-decoration: none;
-  font-weight: 900;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.floating-wa-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
 }
 
 
