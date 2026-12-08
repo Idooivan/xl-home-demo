@@ -1350,3 +1350,15 @@ section {
   display: block;
   grid-column: auto;
 }
+
+/* =========================================
+   LOGO RESMI XL HOME
+   ========================================= */
+
+.brand-logo {
+  display: block;
+  width: 130px;
+  max-height: 48px;
+  height: auto;
+  object-fit: contain;
+}
