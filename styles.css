@@ -1363,25 +1363,49 @@ section {
   object-fit: contain;
 }
 
+
 /* =========================================
-   PENYESUAIAN UKURAN LOGO RESMI XL HOME
+   HEADER DAN LOGO XL HOME
    ========================================= */
 
-.brand-logo {
-  display: block;
-  width: 180px;
-  max-height: 65px;
-  height: auto;
-  object-fit: contain;
+.nav-wrap {
+  min-height: 74px;
+  gap: 20px;
 }
 
-/* Penyesuaian untuk layar HP */
-@media (max-width: 600px) {
-  .brand-logo {
-    width: 155px;
-    max-height: 55px;
+.site-header .brand {
+  display: flex;
+  flex: 0 0 180px;
+  width: 180px;
+  height: 74px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.site-header .brand-logo {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Pertahankan ukuran header pada HP */
+@media (max-width: 800px) {
+  .nav-wrap {
+    min-height: 66px;
+    gap: 10px;
+  }
+
+  .site-header .brand {
+    flex-basis: 150px;
+    width: 150px;
+    height: 66px;
   }
 }
+
 
 
 /* =========================================
