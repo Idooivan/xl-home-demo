@@ -1,0 +1,1 @@
+PAKET DEMO KLIEN. Konfigurasi noindex,nofollow dan robots.txt memblokir crawler. Jangan kirim sitemap demo ke Google. Sebelum rilis permanen, finalkan konten/harga/izin merek, atur domain final, ubah robots untuk indexing, aktifkan HTTPS, lalu daftarkan Google Search Console. Demo ini bukan situs resmi korporat XL.
