@@ -1375,7 +1375,6 @@ section {
   gap: 20px;
 }
 
-/* Area logo dengan latar putih */
 .site-header .brand {
   position: relative;
   display: flex;
@@ -1386,38 +1385,25 @@ section {
   justify-content: center;
   overflow: hidden;
   background: #ffffff;
-  border-radius: 9px;
-  padding: 2px;
-.site-header .brand::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #ffffff;
   border: 1px solid #dce7f5;
   border-radius: 9px;
-  z-index: 0;
+  padding: 0;
 }
 
-.site-header .brand-logo {
-  z-index: 1;
-}
-}
-
-/* Memperbesar logo asli */
 .site-header .brand-logo {
   position: absolute;
   display: block;
   left: 50%;
   top: 50%;
-  width: 400px !important;
+  width: 370px !important;
   height: auto !important;
   max-width: none !important;
   max-height: none !important;
   transform: translate(-50%, -50%);
   object-fit: contain;
+  z-index: 1;
 }
 
-/* Tampilan HP */
 @media (max-width: 800px) {
   .nav-wrap {
     min-height: 66px;
@@ -1431,6 +1417,6 @@ section {
   }
 
   .site-header .brand-logo {
-    width: 330px !important;
+    width: 305px !important;
   }
 }
