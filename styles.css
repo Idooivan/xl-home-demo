@@ -1388,6 +1388,19 @@ section {
   background: #ffffff;
   border-radius: 9px;
   padding: 2px;
+.site-header .brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  border: 1px solid #dce7f5;
+  border-radius: 9px;
+  z-index: 0;
+}
+
+.site-header .brand-logo {
+  z-index: 1;
+}
 }
 
 /* Memperbesar logo asli */
