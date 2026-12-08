@@ -1319,3 +1319,31 @@ section {
     padding: 17px;
   }
 }
+
+/* =========================================
+   PENYESUAIAN POSISI HARGA PAKET
+   ========================================= */
+
+@media (max-width: 800px) {
+  .package-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .package-row strong {
+    display: block;
+  }
+
+  .package-row span {
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: 1rem;
+    font-weight: 850;
+  }
+
+  .package-row small {
+    grid-column: auto;
+  }
+}
