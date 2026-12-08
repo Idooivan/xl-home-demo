@@ -1365,6 +1365,7 @@ section {
 
 
 
+
 /* =========================================
    HEADER RINGKAS DAN LOGO XL HOME
    ========================================= */
@@ -1374,23 +1375,28 @@ section {
   gap: 20px;
 }
 
+/* Area logo dengan latar putih */
 .site-header .brand {
   position: relative;
   display: flex;
-  flex: 0 0 180px;
-  width: 180px;
-  height: 74px;
+  flex: 0 0 200px;
+  width: 200px;
+  height: 64px;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 2px;
 }
 
+/* Memperbesar logo asli */
 .site-header .brand-logo {
   position: absolute;
   display: block;
   left: 50%;
   top: 50%;
-  width: 400px !important;
+  width: 440px !important;
   height: auto !important;
   max-width: none !important;
   max-height: none !important;
@@ -1406,12 +1412,12 @@ section {
   }
 
   .site-header .brand {
-    flex-basis: 150px;
-    width: 150px;
-    height: 66px;
+    flex-basis: 165px;
+    width: 165px;
+    height: 58px;
   }
 
   .site-header .brand-logo {
-    width: 330px !important;
+    width: 360px !important;
   }
 }
