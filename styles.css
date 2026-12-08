@@ -1320,30 +1320,33 @@ section {
   }
 }
 
+
 /* =========================================
-   PENYESUAIAN POSISI HARGA PAKET
+   POSISI HARGA PAKET - PERBAIKAN FINAL
    ========================================= */
 
-@media (max-width: 800px) {
-  .package-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
+.package-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  align-items: start;
+}
 
-  .package-row strong {
-    display: block;
-  }
+.package-row strong {
+  display: block;
+  text-align: left;
+}
 
-  .package-row span {
-    display: block;
-    text-align: left;
-    white-space: nowrap;
-    overflow-wrap: normal;
-    font-size: 1rem;
-    font-weight: 850;
-  }
+.package-row span {
+  display: block;
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-weight: 850;
+}
 
-  .package-row small {
-    grid-column: auto;
-  }
+.package-row small {
+  display: block;
+  grid-column: auto;
 }
