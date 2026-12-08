@@ -1383,24 +1383,33 @@ section {
   }
 }
 
+
 /* =========================================
-   UKURAN LOGO MENYESUAIKAN TINGGI HEADER
+   UKURAN LOGO XL HOME
    ========================================= */
+
+.nav-wrap {
+  min-height: 116px;
+}
 
 .site-header .brand-logo {
   display: block;
   width: auto !important;
-  height: 62px !important;
+  height: 100px !important;
   max-height: none !important;
   max-width: 240px !important;
   object-fit: contain;
   flex: 0 0 auto;
 }
 
-/* Header pada perangkat HP */
+/* Penyesuaian untuk HP dan tablet */
 @media (max-width: 800px) {
+  .nav-wrap {
+    min-height: 106px;
+  }
+
   .site-header .brand-logo {
-    height: 54px !important;
+    height: 90px !important;
     max-width: 210px !important;
   }
 }
