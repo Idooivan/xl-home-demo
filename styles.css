@@ -1364,8 +1364,9 @@ section {
 }
 
 
+
 /* =========================================
-   HEADER DAN LOGO XL HOME
+   HEADER RINGKAS DAN LOGO XL HOME
    ========================================= */
 
 .nav-wrap {
@@ -1374,25 +1375,30 @@ section {
 }
 
 .site-header .brand {
+  position: relative;
   display: flex;
   flex: 0 0 180px;
   width: 180px;
   height: 74px;
   align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .site-header .brand-logo {
+  position: absolute;
   display: block;
-  width: 100% !important;
-  height: 100% !important;
+  left: 50%;
+  top: 50%;
+  width: 400px !important;
+  height: auto !important;
   max-width: none !important;
   max-height: none !important;
-  object-fit: cover;
-  object-position: center;
+  transform: translate(-50%, -50%);
+  object-fit: initial;
 }
 
-/* Pertahankan ukuran header pada HP */
+/* Tampilan HP */
 @media (max-width: 800px) {
   .nav-wrap {
     min-height: 66px;
@@ -1403,5 +1409,9 @@ section {
     flex-basis: 150px;
     width: 150px;
     height: 66px;
+  }
+
+  .site-header .brand-logo {
+    width: 330px !important;
   }
 }
