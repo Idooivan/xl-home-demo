@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcecff"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0878e5"/><stop offset="1" stop-color="#0646a8"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0646a8" flood-opacity=".18"/></filter></defs>
+<ellipse cx="260" cy="310" rx="190" ry="24" fill="#8bc9ff" opacity=".28"/>
+<g stroke="#dce8f7" stroke-width="13" stroke-linecap="round"><path d="M150 150V50"/><path d="M350 150V50"/><path d="M250 140V30"/></g><g stroke="#9ab8d9" stroke-width="4"><path d="M150 50V30"/><path d="M350 50V30"/><path d="M250 30V12"/></g>
+<g filter="url(#s)"><path d="M105 168q0-18 20-21l248-15q22-1 24 20l14 112q2 18-18 22l-248 20q-21 2-24-19z" fill="url(#g)" stroke="#b9d7f6" stroke-width="4"/><path d="M122 170l247-16 12 104-246 20z" fill="#f8fbff"/></g>
+<g fill="url(#b)"><path d="M231 211l22-16 18 16-18 16z"/><path d="M254 227l18-16 17 14-18 17z" fill="#10c89a"/></g>
+<text x="300" y="227" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0646a8">HOME</text>
+<g fill="#10b981"><circle cx="180" cy="270" r="5"/><circle cx="205" cy="268" r="5"/><circle cx="230" cy="266" r="5"/></g>
+</svg>
