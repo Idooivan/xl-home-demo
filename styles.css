@@ -1217,3 +1217,105 @@ section {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   PERBAIKAN TAMPILAN PAKET DAN INFORMASI
+   ========================================= */
+
+/* Harga paket tidak terpotong */
+.package-row {
+  min-width: 0;
+}
+
+.package-row strong,
+.package-row span,
+.package-row small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.package-row span {
+  white-space: normal;
+}
+
+/* Persyaratan disusun ke bawah */
+.check-list {
+  grid-template-columns: 1fr;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.5;
+}
+
+.check-list li::before {
+  flex: 0 0 23px;
+  margin-right: 0;
+}
+
+/* Tampilan HP dan tablet */
+@media (max-width: 800px) {
+
+  /* Paket FWA dan FTTH */
+  .package-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .package-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding: 15px 0;
+  }
+
+  .package-row strong {
+    font-size: 0.98rem;
+  }
+
+  .package-row span {
+    text-align: left;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .package-row small {
+    grid-column: auto;
+  }
+
+  /* Proses pendaftaran satu kolom */
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .steps article {
+    padding: 20px;
+  }
+
+  .steps h3 {
+    margin-top: 12px;
+  }
+
+  /* Persyaratan satu kolom */
+  .check-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* Penyesuaian HP kecil */
+@media (max-width: 360px) {
+
+  .package-row {
+    font-size: 0.9rem;
+  }
+
+  .package-row span {
+    font-size: 0.96rem;
+  }
+
+  .steps article {
+    padding: 17px;
+  }
+}
