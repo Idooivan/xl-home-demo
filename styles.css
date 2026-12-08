@@ -1401,7 +1401,7 @@ section {
   max-width: none !important;
   max-height: none !important;
   transform: translate(-50%, -50%);
-  object-fit: initial;
+  object-fit: contain;
 }
 
 /* Tampilan HP */
