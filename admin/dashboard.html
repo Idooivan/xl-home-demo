@@ -188,7 +188,7 @@
       display: inline-block;
       margin-top: 12px;
       font-size: 11px;
-      color: #b45309;
+      color: #15803d;
       font-weight: bold;
     }
 
@@ -343,17 +343,17 @@
               Tambah, ubah, aktifkan, atau nonaktifkan
               paket FWA dan FTTH.
             </p>
-            <span class="module-status">Tahap pengembangan</span>
+            <span class="module-status">Pengelolaan tersedia</span>
           </button>
 
           <button class="module" data-module="Promosi dan Harga">
             <div class="module-icon">🏷️</div>
             <h3>Promosi dan Harga</h3>
             <p>
-              Perbarui harga, periode berlangganan,
-              promo, dan penawaran.
+              Buat, ubah, aktifkan, nonaktifkan,
+              dan publikasikan informasi promosi.
             </p>
-            <span class="module-status">Tahap pengembangan</span>
+            <span class="module-status">Pengelolaan tersedia</span>
           </button>
 
           <button class="module" data-module="Informasi Website">
@@ -408,7 +408,6 @@
     </div>
   </div>
 
-
 <script type="module">
   import { auth } from "../firebase-config.js";
 
@@ -418,7 +417,7 @@
   } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
   const ADMIN_ROLES = {
-    "arSQq2KzOqg358SjbjGfKiL6lJo2": {
+    "arSQq2KzOqg358SjbjGfKiL6LJo2": {
       email: "Idooivan1402@gmail.com",
       role: "Super Admin"
     },
@@ -437,6 +436,7 @@
   function showNotice(message) {
     notice.textContent = message;
     notice.classList.add("show");
+
     notice.scrollIntoView({
       behavior: "smooth",
       block: "nearest"
@@ -477,6 +477,11 @@
 
         if (moduleName === "Paket Internet") {
           window.location.href = "./packages.html";
+          return;
+        }
+
+        if (moduleName === "Promosi dan Harga") {
+          window.location.href = "./promotions.html";
           return;
         }
 
