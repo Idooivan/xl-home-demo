@@ -293,10 +293,6 @@
         <button class="nav-item" data-module="Wilayah Pemasaran">
           📍 Wilayah Pemasaran
         </button>
-
-        <button class="nav-item" data-module="Administrator">
-          🔐 Administrator
-        </button>
       </aside>
 
       <main class="main">
@@ -368,16 +364,6 @@
             <p>
               Kelola informasi wilayah pemasaran
               dan keterangan pengecekan area.
-            </p>
-            <span class="module-status">Pengelolaan tersedia</span>
-          </button>
-
-          <button class="module" data-module="Administrator">
-            <div class="module-icon">🔐</div>
-            <h3>Administrator</h3>
-            <p>
-              Lihat daftar akun, peran, dan pengaturan
-              akses administrator website.
             </p>
             <span class="module-status">Pengelolaan tersedia</span>
           </button>
@@ -478,11 +464,6 @@
 
         if (moduleName === "Wilayah Pemasaran") {
           window.location.href = "./areas.html";
-          return;
-        }
-
-        if (moduleName === "Administrator") {
-          window.location.href = "./administrator.html";
           return;
         }
 
