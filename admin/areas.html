@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Wilayah Pemasaran | XL HOME</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #0755a5;
+      color: white;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 5px 0 0; font-size: 12px; opacity: .85; }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.5);
+      padding: 9px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .intro { margin-bottom: 22px; }
+    .intro h2 { margin: 0 0 8px; font-size: 23px; }
+    .intro p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 { margin: 0 0 18px; font-size: 17px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 15px;
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 2px 0 17px;
+      font-size: 13px;
+      font-weight: normal;
+    }
+
+    .checkbox input {
+      width: auto;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .primary { background: #0755a5; color: white; }
+    .secondary { background: #e2e8f0; color: #334155; }
+    .danger { background: #fee2e2; color: #b91c1c; }
+    .edit { background: #dbeafe; color: #1d4ed8; }
+
+    .area-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .area-item h4 {
+      margin: 0 0 7px;
+      font-size: 15px;
+    }
+
+    .area-item p {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      display: inline-block;
+      margin: 5px 0 12px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .active { background: #dcfce7; color: #166534; }
+    .inactive { background: #f1f5f9; color: #475569; }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .message {
+      display: none;
+      padding: 13px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.show { display: block; }
+    .success { background: #dcfce7; color: #166534; }
+    .error { background: #fee2e2; color: #991b1b; }
+    .info { background: #eff6ff; color: #1e40af; }
+
+    .empty {
+      color: #64748b;
+      font-size: 13px;
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px 15px;
+      color: #64748b;
+    }
+
+    .hidden { display: none !important; }
+
+    .note {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 15px; }
+      header h1 { font-size: 17px; }
+      main { margin: 20px auto; }
+      .card { padding: 17px; }
+      .intro h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <h1>XL HOME</h1>
+      <p>Pengelolaan Wilayah Pemasaran</p>
+    </div>
+    <a class="back" href="./dashboard.html">← Dashboard</a>
+  </header>
+
+  <div id="loading" class="loading">
+    Memeriksa sesi administrator...
+  </div>
+
+  <main id="content" class="hidden">
+
+    <section class="intro">
+      <h2>Wilayah Pemasaran</h2>
+      <p>
+        Kelola daftar wilayah pemasaran yang dapat ditampilkan
+        pada website publik XL HOME.
+      </p>
+    </section>
+
+    <div class="note">
+      Pastikan wilayah sudah dikonfirmasi sebagai area layanan
+      sebelum mengaktifkan publikasinya. Wilayah nonaktif tidak
+      akan ditampilkan sebagai area layanan publik.
+    </div>
+
+    <div id="message" class="message" role="status"></div>
+
+    <section class="card">
+      <h3 id="formTitle">Tambah Wilayah Pemasaran</h3>
+
+      <form id="areaForm">
+
+        <label for="province">Provinsi *</label>
+        <input
+          id="province"
+          type="text"
+          placeholder="Contoh: Banten"
+          required
+        >
+
+        <label for="city">Kabupaten / Kota *</label>
+        <input
+          id="city"
+          type="text"
+          placeholder="Contoh: Kota Tangerang"
+          required
+        >
+
+        <label for="district">Kecamatan</label>
+        <input
+          id="district"
+          type="text"
+          placeholder="Nama kecamatan (opsional)"
+        >
+
+        <label for="description">Keterangan</label>
+        <textarea
+          id="description"
+          placeholder="Keterangan tambahan mengenai wilayah pemasaran"
+        ></textarea>
+
+        <label class="checkbox">
+          <input id="active" type="checkbox">
+          Aktifkan wilayah untuk publikasi website
+        </label>
+
+        <div class="actions">
+          <button id="saveButton" class="primary" type="submit">
+            Tambah Wilayah
+          </button>
+
+          <button
+            id="cancelButton"
+            class="secondary hidden"
+            type="button"
+          >
+            Batal Edit
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Daftar Wilayah Pemasaran</h3>
+
+      <div id="areaList">
+        <div class="empty">Memuat data wilayah...</div>
+      </div>
+
+      <div class="actions">
+        <button id="publishButton" class="primary" type="button">
+          Simpan / Publikasikan Perubahan
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+<script type="module">
+  import { auth, db } from "../firebase-config.js";
+
+  import {
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+  import {
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+  const ADMIN_ROLES = {
+    "arSQq2KzOqg358SjbjGfKiL6lJo2": "Super Admin",
+    "mYPFkMPLR8TcGPAr6p0ncD3P3Hf2": "Admin Klien"
+  };
+
+  const areasRef = doc(db, "site_content", "areas");
+
+  const loading = document.getElementById("loading");
+  const content = document.getElementById("content");
+  const message = document.getElementById("message");
+  const areaList = document.getElementById("areaList");
+
+  const form = document.getElementById("areaForm");
+  const provinceInput = document.getElementById("province");
+  const cityInput = document.getElementById("city");
+  const districtInput = document.getElementById("district");
+  const descriptionInput = document.getElementById("description");
+  const activeInput = document.getElementById("active");
+
+  const saveButton = document.getElementById("saveButton");
+  const publishButton = document.getElementById("publishButton");
+  const cancelButton = document.getElementById("cancelButton");
+  const formTitle = document.getElementById("formTitle");
+
+  let currentUser = null;
+  let areas = [];
+  let editingId = null;
+  let saving = false;
+
+  function showMessage(text, type = "info") {
+    message.textContent = text;
+    message.className = "message show " + type;
+    message.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+
+  function hideMessage() {
+    message.className = "message";
+    message.textContent = "";
+  }
+
+  function resetForm() {
+    form.reset();
+    editingId = null;
+    formTitle.textContent = "Tambah Wilayah Pemasaran";
+    saveButton.textContent = "Tambah Wilayah";
+    cancelButton.classList.add("hidden");
+  }
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function renderAreas() {
+    areaList.replaceChildren();
+
+    if (areas.length === 0) {
+      areaList.appendChild(
+        createElement(
+          "div",
+          "empty",
+          "Belum ada wilayah pemasaran. Silakan tambahkan wilayah melalui formulir di atas."
+        )
+      );
+      return;
+    }
+
+    areas.forEach((area) => {
+      const item = createElement("article", "area-item");
+
+      const title = createElement(
+        "h4",
+        "",
+        [area.city, area.province].filter(Boolean).join(", ")
+      );
+
+      item.appendChild(title);
+
+      if (area.district) {
+        item.appendChild(
+          createElement("p", "", "Kecamatan: " + area.district)
+        );
+      }
+
+      if (area.description) {
+        item.appendChild(
+          createElement("p", "", area.description)
+        );
+      }
+
+      item.appendChild(
+        createElement(
+          "span",
+          "status " + (area.active ? "active" : "inactive"),
+          area.active ? "AKTIF" : "NONAKTIF"
+        )
+      );
+
+      const actions = createElement("div", "item-actions");
+
+      const editButton = createElement("button", "edit", "Edit");
+      editButton.type = "button";
+      editButton.addEventListener("click", () => editArea(area.id));
+
+      const toggleButton = createElement(
+        "button",
+        "secondary",
+        area.active ? "Nonaktifkan" : "Aktifkan"
+      );
+      toggleButton.type = "button";
+      toggleButton.addEventListener("click", () => toggleArea(area.id));
+
+      const deleteButton = createElement("button", "danger", "Hapus");
+      deleteButton.type = "button";
+      deleteButton.addEventListener("click", () => deleteArea(area.id));
+
+      actions.append(editButton, toggleButton, deleteButton);
+      item.appendChild(actions);
+      areaList.appendChild(item);
+    });
+  }
+
+  function editArea(id) {
+    const area = areas.find((item) => item.id === id);
+    if (!area) return;
+
+    editingId = id;
+
+    provinceInput.value = area.province || "";
+    cityInput.value = area.city || "";
+    districtInput.value = area.district || "";
+    descriptionInput.value = area.description || "";
+    activeInput.checked = area.active === true;
+
+    formTitle.textContent = "Edit Wilayah Pemasaran";
+    saveButton.textContent = "Simpan Perubahan";
+    cancelButton.classList.remove("hidden");
+
+    form.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function toggleArea(id) {
+    areas = areas.map((area) => {
+      if (area.id !== id) return area;
+      return { ...area, active: !area.active };
+    });
+
+    renderAreas();
+    showMessage(
+      "Status wilayah berubah di halaman ini. Tekan Simpan / Publikasikan Perubahan agar tersimpan ke Firestore.",
+      "info"
+    );
+  }
+
+  function deleteArea(id) {
+    const area = areas.find((item) => item.id === id);
+    if (!area) return;
+
+    if (!confirm(
+      "Hapus wilayah " + area.city + ", " + area.province + " dari daftar? Perubahan harus disimpan agar berlaku."
+    )) return;
+
+    areas = areas.filter((item) => item.id !== id);
+
+    if (editingId === id) resetForm();
+
+    renderAreas();
+    showMessage(
+      "Wilayah dihapus dari daftar sementara. Tekan Simpan / Publikasikan Perubahan untuk menyimpan penghapusan.",
+      "info"
+    );
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    hideMessage();
+
+    const province = provinceInput.value.trim();
+    const city = cityInput.value.trim();
+    const district = districtInput.value.trim();
+    const description = descriptionInput.value.trim();
+
+    if (!province || !city) {
+      showMessage("Provinsi dan Kabupaten/Kota wajib diisi.", "error");
+      return;
+    }
+
+    if (editingId) {
+      areas = areas.map((area) => {
+        if (area.id !== editingId) return area;
+
+        return {
+          ...area,
+          province,
+          city,
+          district,
+          description,
+          active: activeInput.checked
+        };
+      });
+
+      showMessage(
+        "Perubahan wilayah sudah diterapkan pada daftar sementara. Tekan Simpan / Publikasikan Perubahan untuk menyimpan.",
+        "info"
+      );
+    } else {
+      const id = "area-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2, 8);
+
+      areas.push({
+        id,
+        province,
+        city,
+        district,
+        description,
+        active: activeInput.checked
+      });
+
+      showMessage(
+        "Wilayah berhasil ditambahkan ke daftar sementara. Tekan Simpan / Publikasikan Perubahan untuk menyimpan.",
+        "info"
+      );
+    }
+
+    resetForm();
+    renderAreas();
+  });
+
+  cancelButton.addEventListener("click", () => {
+    resetForm();
+    hideMessage();
+  });
+
+  publishButton.addEventListener("click", async () => {
+    if (saving) return;
+
+    saving = true;
+    publishButton.disabled = true;
+    publishButton.textContent = "Menyimpan...";
+
+    try {
+      await setDoc(
+        areasRef,
+        {
+          published: true,
+          areas,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentUser.email || ""
+        },
+        { merge: true }
+      );
+
+      showMessage(
+        "Berhasil! Data wilayah pemasaran sudah disimpan di Firestore. Integrasi ke website publik akan dilakukan pada tahap berikutnya.",
+        "success"
+      );
+    } catch (error) {
+      console.error("Gagal menyimpan wilayah:", error);
+
+      showMessage(
+        "Gagal menyimpan data wilayah. Periksa koneksi internet dan hak akses administrator. Detail: " + error.message,
+        "error"
+      );
+    } finally {
+      saving = false;
+      publishButton.disabled = false;
+      publishButton.textContent = "Simpan / Publikasikan Perubahan";
+    }
+  });
+
+  async function loadAreas() {
+    try {
+      const snapshot = await getDoc(areasRef);
+
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+
+        if (Array.isArray(data.areas)) {
+          areas = data.areas.map((area, index) => ({
+            id: area.id || "area-loaded-" + index,
+            province: area.province || "",
+            city: area.city || "",
+            district: area.district || "",
+            description: area.description || "",
+            active: area.active === true
+          }));
+        }
+      }
+
+      renderAreas();
+    } catch (error) {
+      console.error("Gagal membaca wilayah:", error);
+
+      showMessage(
+        "Gagal membaca data wilayah dari Firestore. Periksa koneksi dan aturan akses database.",
+        "error"
+      );
+    }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.replace("./");
+      return;
+    }
+
+    if (!ADMIN_ROLES[user.uid]) {
+      window.location.replace("./");
+      return;
+    }
+
+    currentUser = user;
+
+    loading.classList.add("hidden");
+    content.classList.remove("hidden");
+
+    await loadAreas();
+  });
+</script>
+
+</body>
+</html>
