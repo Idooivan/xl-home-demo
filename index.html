@@ -545,13 +545,20 @@
             placeholder="Contoh: FTTH 300 Mbps">
         </div>
 
+        <!-- SHARE LOCATION OPSIONAL -->
         <div>
-          <label for="locationLink">Link Share Location *</label>
+          <label for="locationLink">Link Share Location (Opsional)</label>
           <input
             id="locationLink"
             type="url"
-            required
-            placeholder="Tempel link lokasi Google Maps">
+            placeholder="Tempel link lokasi Google Maps jika tersedia"
+            aria-describedby="locationNote">
+
+          <small id="locationNote" class="form-note">
+            Link Share Location tidak wajib diisi pada formulir.
+            Jika belum tersedia, Anda dapat mengirimkan titik lokasi
+            langsung melalui WhatsApp setelah pengajuan dikirim.
+          </small>
         </div>
 
       </div>
@@ -672,12 +679,12 @@
 
 <!-- SCRIPT PAKET DINAMIS FIRESTORE -->
 <script type="module" src="packages-public.js"></script>
-  
+
 <!-- SCRIPT INFORMASI WEBSITE DINAMIS FIRESTORE -->
 <script type="module" src="information-public.js"></script>
 
- <!-- SCRIPT WILAYAH PEMASARAN DINAMIS FIRESTORE -->
+<!-- SCRIPT WILAYAH PEMASARAN DINAMIS FIRESTORE -->
 <script type="module" src="areas-public.js"></script>
-  
+
 </body>
 </html>
