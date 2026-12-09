@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Promosi dan Harga | XL HOME Admin</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #0755a5;
+      color: white;
+      padding: 17px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 5px 0 0; font-size: 12px; }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid #ffffff80;
+      border-radius: 7px;
+      padding: 10px 13px;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 { margin-top: 0; font-size: 21px; }
+    h3 { margin: 0; font-size: 17px; }
+
+    .muted {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .promotion-card {
+      border: 1px solid #dbe3ee;
+      border-radius: 10px;
+      padding: 17px;
+      margin-top: 16px;
+      background: #fff;
+    }
+
+    .card-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-number {
+      color: #0755a5;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #475569;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #172554;
+      background: white;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 14px;
+    }
+
+    .optional {
+      color: #94a3b8;
+      font-weight: normal;
+    }
+
+    .active-field {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: #475569;
+      margin: 8px 0 15px;
+    }
+
+    .active-field input {
+      width: 19px;
+      height: 19px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .add {
+      background: #eaf3ff;
+      color: #0755a5;
+      margin-top: 15px;
+    }
+
+    .delete {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .save {
+      width: 100%;
+      margin-top: 10px;
+      padding: 15px;
+      background: #0755a5;
+      color: white;
+      font-size: 15px;
+    }
+
+    #status {
+      display: none;
+      padding: 13px;
+      margin: 15px 0;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #status.show { display: block; }
+
+    #loading {
+      text-align: center;
+      padding: 50px 15px;
+      color: #64748b;
+    }
+
+    .empty {
+      padding: 25px 15px;
+      text-align: center;
+      border: 1px dashed #cbd5e1;
+      border-radius: 9px;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .hidden { display: none !important; }
+
+    .help {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 650px) {
+      header { padding: 15px; }
+      main { margin-top: 18px; }
+      .panel { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>XL HOME</h1>
+    <p>Pengelolaan Promosi dan Harga</p>
+  </div>
+  <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<div id="loading">Memeriksa akses administrator...</div>
+
+<main id="content" class="hidden">
+
+  <section class="panel">
+    <h2>Promosi dan Harga</h2>
+
+    <p class="muted">
+      Buat dan kelola informasi promosi secara manual.
+      Tidak ada promosi atau nominal diskon bawaan.
+      Informasi hanya ditampilkan kepada pengunjung setelah
+      diisi, diaktifkan, dan dipublikasikan oleh administrator.
+    </p>
+
+    <p class="muted" id="accountInfo"></p>
+  </section>
+
+  <section class="panel">
+    <h3>Daftar Promosi</h3>
+
+    <p class="muted">
+      Data promosi yang tersimpan akan muncul di bagian ini.
+      Jika belum ada promosi, daftar akan tetap kosong.
+    </p>
+
+    <div id="promotionList">
+      <div class="empty">
+        Belum ada data promosi.
+        Gunakan tombol Tambah Promosi untuk membuat informasi baru.
+      </div>
+    </div>
+
+    <button type="button" class="add" id="addPromotion">
+      + Tambah Promosi
+    </button>
+  </section>
+
+  <div id="status" role="status"></div>
+
+  <button type="button" class="save" id="saveButton">
+    Simpan dan Publikasikan
+  </button>
+
+  <div class="help">
+    Informasi harga, diskon, persentase, bonus, dan masa promosi
+    bersifat opsional. Isi hanya jika informasi tersebut benar-benar
+    berlaku dan telah dikonfirmasi. Tanggal yang tidak diisi
+    tidak akan ditentukan secara otomatis.
+  </div>
+
+</main>
+
+<script type="module">
+  import { auth, db } from "../firebase-config.js";
+
+  import {
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+  import {
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+  const ADMIN_ROLES = {
+    "arSQq2KzOqg358SjbjGfKiL6LJo2": {
+      email: "Idooivan1402@gmail.com",
+      role: "Super Admin"
+    },
+    "mYPFkMPLR8TcGPAr6p0ncD3P3Hf2": {
+      email: "arifxlhome234@gmail.com",
+      role: "Admin Klien"
+    }
+  };
+
+  const promotionRef = doc(db, "site_content", "promotions");
+
+  const loading = document.getElementById("loading");
+  const content = document.getElementById("content");
+  const promotionList = document.getElementById("promotionList");
+  const statusBox = document.getElementById("status");
+  const saveButton = document.getElementById("saveButton");
+
+  let currentUser = null;
+  let promotions = [];
+
+  function showStatus(message) {
+    statusBox.textContent = message;
+    statusBox.classList.add("show");
+  }
+
+  function createField(labelText, className, type = "text") {
+    const wrapper = document.createElement("div");
+    wrapper.className = "field";
+
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    const input = document.createElement("input");
+    input.type = type;
+    input.className = className;
+
+    wrapper.append(label, input);
+    return wrapper;
+  }
+
+  function createTextarea(labelText, className) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "field";
+
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    const textarea = document.createElement("textarea");
+    textarea.className = className;
+
+    wrapper.append(label, textarea);
+    return wrapper;
+  }
+
+  function createPromotionCard(item = {}) {
+    const card = document.createElement("article");
+    card.className = "promotion-card";
+
+    const heading = document.createElement("div");
+    heading.className = "card-heading";
+
+    const number = document.createElement("span");
+    number.className = "card-number";
+    number.textContent = "Promosi";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete";
+    deleteButton.textContent = "Hapus";
+
+    deleteButton.addEventListener("click", () => {
+      card.remove();
+      updateCardNumbers();
+    });
+
+    heading.append(number, deleteButton);
+
+    const title = createField(
+      "Judul promosi",
+      "promotion-title"
+    );
+
+    const description = createTextarea(
+      "Deskripsi promosi",
+      "promotion-description"
+    );
+
+    const typeWrapper = document.createElement("div");
+    typeWrapper.className = "field";
+
+    const typeLabel = document.createElement("label");
+    typeLabel.textContent = "Jenis promosi";
+
+    const typeSelect = document.createElement("select");
+    typeSelect.className = "promotion-type";
+
+    [
+      ["", "Pilih jenis promosi"],
+      ["Promo", "Promo"],
+      ["Diskon", "Diskon"],
+      ["Harga khusus", "Harga khusus"],
+      ["Bonus", "Bonus"],
+      ["Lainnya", "Lainnya"]
+    ].forEach(([value, labelText]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = labelText;
+      typeSelect.appendChild(option);
+    });
+
+    typeWrapper.append(typeLabel, typeSelect);
+
+    const discount = createField(
+      "Informasi harga atau diskon (opsional)",
+      "promotion-discount"
+    );
+
+    const startDate = createField(
+      "Tanggal mulai (opsional)",
+      "promotion-start",
+      "date"
+    );
+
+    const endDate = createField(
+      "Tanggal berakhir (opsional)",
+      "promotion-end",
+      "date"
+    );
+
+    const formGrid = document.createElement("div");
+    formGrid.className = "form-grid";
+    formGrid.append(typeWrapper, discount, startDate, endDate);
+
+    const activeLabel = document.createElement("label");
+    activeLabel.className = "active-field";
+
+    const activeInput = document.createElement("input");
+    activeInput.type = "checkbox";
+    activeInput.className = "promotion-active";
+
+    const activeText = document.createElement("span");
+    activeText.textContent = "Aktifkan promosi";
+
+    activeLabel.append(activeInput, activeText);
+
+    card.append(
+      heading,
+      title,
+      description,
+      formGrid,
+      activeLabel
+    );
+
+    card.querySelector(".promotion-title").value =
+      item.title || "";
+
+    card.querySelector(".promotion-description").value =
+      item.description || "";
+
+    card.querySelector(".promotion-type").value =
+      item.type || "";
+
+    card.querySelector(".promotion-discount").value =
+      item.discountInfo || "";
+
+    card.querySelector(".promotion-start").value =
+      item.startDate || "";
+
+    card.querySelector(".promotion-end").value =
+      item.endDate || "";
+
+    card.querySelector(".promotion-active").checked =
+      item.active === true;
+
+    promotionList.appendChild(card);
+    updateCardNumbers();
+  }
+
+  function updateCardNumbers() {
+    const cards = [
+      ...promotionList.querySelectorAll(".promotion-card")
+    ];
+
+    cards.forEach((card, index) => {
+      card.querySelector(".card-number").textContent =
+        "Promosi " + (index + 1);
+    });
+
+    const empty = promotionList.querySelector(".empty");
+
+    if (cards.length === 0 && !empty) {
+      const message = document.createElement("div");
+      message.className = "empty";
+      message.textContent =
+        "Belum ada data promosi. Gunakan tombol Tambah Promosi untuk membuat informasi baru.";
+      promotionList.appendChild(message);
+    } else if (cards.length > 0 && empty) {
+      empty.remove();
+    }
+  }
+
+  function renderPromotions(items) {
+    promotionList.replaceChildren();
+
+    if (!Array.isArray(items) || items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent =
+        "Belum ada data promosi. Gunakan tombol Tambah Promosi untuk membuat informasi baru.";
+      promotionList.appendChild(empty);
+      return;
+    }
+
+    items.forEach((item) => createPromotionCard(item));
+  }
+
+  function collectPromotions() {
+    const cards = [
+      ...promotionList.querySelectorAll(".promotion-card")
+    ];
+
+    return cards.map((card) => {
+      const title = card.querySelector(".promotion-title").value.trim();
+      const description =
+        card.querySelector(".promotion-description").value.trim();
+
+      const type =
+        card.querySelector(".promotion-type").value;
+
+      const discountInfo =
+        card.querySelector(".promotion-discount").value.trim();
+
+      const startDate =
+        card.querySelector(".promotion-start").value;
+
+      const endDate =
+        card.querySelector(".promotion-end").value;
+
+      const active =
+        card.querySelector(".promotion-active").checked;
+
+      if (!title || !description) {
+        throw new Error(
+          "Setiap promosi harus memiliki judul dan deskripsi."
+        );
+      }
+
+      if (startDate && endDate && endDate < startDate) {
+        throw new Error(
+          "Tanggal berakhir tidak boleh lebih awal dari tanggal mulai."
+        );
+      }
+
+      return {
+        title,
+        description,
+        type,
+        discountInfo,
+        startDate,
+        endDate,
+        active
+      };
+    });
+  }
+
+  async function loadPromotions() {
+    try {
+      const snapshot = await getDoc(promotionRef);
+
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+        promotions = Array.isArray(data.promotions)
+          ? data.promotions
+          : [];
+      } else {
+        promotions = [];
+      }
+
+      renderPromotions(promotions);
+
+    } catch (error) {
+      console.error("Gagal membaca promosi:", error);
+
+      renderPromotions([]);
+
+      showStatus(
+        "Data promosi belum dapat dibaca. Periksa koneksi dan aturan akses Firestore sebelum menyimpan."
+      );
+    }
+  }
+
+  document.getElementById("addPromotion")
+    .addEventListener("click", () => {
+      const empty = promotionList.querySelector(".empty");
+      if (empty) empty.remove();
+
+      createPromotionCard();
+    });
+
+  saveButton.addEventListener("click", async () => {
+    saveButton.disabled = true;
+    saveButton.textContent = "Menyimpan...";
+
+    try {
+      const data = collectPromotions();
+
+      await setDoc(promotionRef, {
+        published: true,
+        promotions: data,
+        updatedAt: serverTimestamp(),
+        updatedBy: currentUser.email || ""
+      });
+
+      promotions = data;
+      showStatus(
+        "Berhasil! Data promosi telah disimpan dan dipublikasikan. Website publik hanya akan menampilkan promosi yang memenuhi status dan tanggal berlakunya."
+      );
+
+    } catch (error) {
+      console.error("Gagal menyimpan promosi:", error);
+
+      showStatus(
+        error.message || "Gagal menyimpan data promosi ke Firestore."
+      );
+
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Simpan dan Publikasikan";
+    }
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.replace("./");
+      return;
+    }
+
+    const admin = ADMIN_ROLES[user.uid];
+
+    if (!admin) {
+      window.location.replace("./");
+      return;
+    }
+
+    currentUser = user;
+
+    document.getElementById("accountInfo").textContent =
+      "Login sebagai " + admin.email + " — " + admin.role;
+
+    await loadPromotions();
+
+    loading.classList.add("hidden");
+    content.classList.remove("hidden");
+  });
+</script>
+
+</body>
+</html>
