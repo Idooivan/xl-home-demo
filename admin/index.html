@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Login Admin | XL HOME</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      padding: 32px 26px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.10);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: #0755a5;
+      font-size: 28px;
+    }
+
+    .brand p {
+      margin: 8px 0 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    input:focus {
+      outline: 2px solid #93c5fd;
+      border-color: #2563eb;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #0755a5;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #logoutButton {
+      background: #64748b;
+      margin-top: 12px;
+    }
+
+    #message {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      color: #15803d;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="login-card">
+    <div class="brand">
+      <h1>XL HOME</h1>
+      <p>Administrator Dashboard</p>
+    </div>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        autocomplete="username"
+        placeholder="Masukkan email admin"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        autocomplete="current-password"
+        placeholder="Masukkan password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Login
+      </button>
+    </form>
+
+    <section id="accountPanel" class="hidden">
+      <p id="accountInfo"></p>
+      <button type="button" id="logoutButton">
+        Logout
+      </button>
+    </section>
+
+    <p id="message" role="status"></p>
+
+    <div class="footer">
+      XL HOME Website Administration
+    </div>
+  </main>
+
+  <script type="module">
+    import { auth } from "../firebase-config.js";
+
+    import {
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+    const ADMIN_ROLES = {
+      "arSQq2KzOqg358SjbjGfKiL6lJo2": {
+        email: "Idooivan1402@gmail.com",
+        role: "Super Admin"
+      },
+      "mYPFkMPLR8TcGPAr6p0ncD3P3Hf2": {
+        email: "arifxlhome234@gmail.com",
+        role: "Admin Klien"
+      }
+    };
+
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const accountPanel = document.getElementById("accountPanel");
+    const accountInfo = document.getElementById("accountInfo");
+    const logoutButton = document.getElementById("logoutButton");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type = "") {
+      message.textContent = text;
+      message.className = type;
+    }
+
+    function showLogin() {
+      loginForm.classList.remove("hidden");
+      accountPanel.classList.add("hidden");
+    }
+
+    function showAccount(user, admin) {
+      loginForm.classList.add("hidden");
+      accountPanel.classList.remove("hidden");
+
+      accountInfo.textContent =
+        "Login berhasil. Akun: " +
+        admin.email +
+        " | Peran: " +
+        admin.role;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        showLogin();
+        return;
+      }
+
+      const admin = ADMIN_ROLES[user.uid];
+
+      if (!admin) {
+        await signOut(auth);
+        showLogin();
+        showMessage("Akun ini tidak memiliki akses administrator.", "error");
+        return;
+      }
+
+      showAccount(user, admin);
+      showMessage("Autentikasi berhasil.", "success");
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Memproses...";
+      showMessage("");
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const result = await signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        if (!ADMIN_ROLES[result.user.uid]) {
+          await signOut(auth);
+          showMessage(
+            "Akun berhasil dikenali oleh Firebase, tetapi tidak memiliki izin admin.",
+            "error"
+          );
+        }
+      } catch (error) {
+        const errors = {
+          "auth/invalid-credential":
+            "Email atau password tidak sesuai.",
+          "auth/invalid-email":
+            "Format email tidak valid.",
+          "auth/too-many-requests":
+            "Terlalu banyak percobaan. Silakan coba kembali nanti.",
+          "auth/network-request-failed":
+            "Koneksi internet bermasalah."
+        };
+
+        showMessage(
+          errors[error.code] || "Login gagal. Silakan periksa kembali akun Anda.",
+          "error"
+        );
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Login";
+      }
+    });
+
+    logoutButton.addEventListener("click", async () => {
+      await signOut(auth);
+      showMessage("Anda telah logout.", "success");
+    });
+  </script>
+</body>
+</html>
