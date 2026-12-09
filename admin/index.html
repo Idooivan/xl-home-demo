@@ -8,9 +8,7 @@
   <title>Login Admin | XL HOME</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -28,9 +26,9 @@
       width: 100%;
       max-width: 410px;
       padding: 32px 26px;
-      background: #ffffff;
+      background: white;
       border-radius: 16px;
-      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.10);
+      box-shadow: 0 10px 35px rgba(15,23,42,.10);
     }
 
     .brand {
@@ -65,11 +63,6 @@
       font-size: 15px;
     }
 
-    input:focus {
-      outline: 2px solid #93c5fd;
-      border-color: #2563eb;
-    }
-
     button {
       width: 100%;
       margin-top: 22px;
@@ -84,7 +77,7 @@
     }
 
     button:disabled {
-      opacity: 0.6;
+      opacity: .6;
       cursor: wait;
     }
 
@@ -101,17 +94,9 @@
       overflow-wrap: anywhere;
     }
 
-    .success {
-      color: #15803d;
-    }
-
-    .error {
-      color: #dc2626;
-    }
-
-    .hidden {
-      display: none;
-    }
+    .success { color: #15803d; }
+    .error { color: #dc2626; }
+    .hidden { display: none; }
 
     .footer {
       margin-top: 25px;
@@ -124,6 +109,7 @@
 
 <body>
   <main class="login-card">
+
     <div class="brand">
       <h1>XL HOME</h1>
       <p>Administrator Dashboard</p>
@@ -165,6 +151,7 @@
     <div class="footer">
       XL HOME Website Administration
     </div>
+
   </main>
 
   <script type="module">
@@ -204,17 +191,6 @@
       accountPanel.classList.add("hidden");
     }
 
-    function showAccount(user, admin) {
-      loginForm.classList.add("hidden");
-      accountPanel.classList.remove("hidden");
-
-      accountInfo.textContent =
-        "Login berhasil. Akun: " +
-        admin.email +
-        " | Peran: " +
-        admin.role;
-    }
-
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         showLogin();
@@ -226,12 +202,15 @@
       if (!admin) {
         await signOut(auth);
         showLogin();
-        showMessage("Akun ini tidak memiliki akses administrator.", "error");
+        showMessage(
+          "Akun ini tidak memiliki akses administrator.",
+          "error"
+        );
         return;
       }
 
-      showAccount(user, admin);
-      showMessage("Autentikasi berhasil.", "success");
+      // Arahkan administrator ke dashboard setelah login.
+      window.location.replace("dashboard.html");
     });
 
     loginForm.addEventListener("submit", async (event) => {
@@ -258,6 +237,7 @@
             "error"
           );
         }
+
       } catch (error) {
         const errors = {
           "auth/invalid-credential":
@@ -271,9 +251,11 @@
         };
 
         showMessage(
-          errors[error.code] || "Login gagal. Silakan periksa kembali akun Anda.",
+          errors[error.code] ||
+          "Login gagal. Silakan periksa kembali akun Anda.",
           "error"
         );
+
       } finally {
         loginButton.disabled = false;
         loginButton.textContent = "Login";
