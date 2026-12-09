@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Informasi Website | XL HOME Admin">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #0755a5;
+      color: white;
+      padding: 17px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 5px 0 0; font-size: 12px; }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid #ffffff80;
+      border-radius: 7px;
+      padding: 10px 13px;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 { margin-top: 0; font-size: 21px; }
+    h3 { margin: 0 0 14px; font-size: 17px; }
+
+    .muted {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .field { margin-bottom: 15px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #475569;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #172554;
+      background: white;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .repeat-item {
+      border: 1px solid #dbe3ee;
+      border-radius: 9px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .repeat-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0755a5;
+      margin-bottom: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 12px 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .save {
+      width: 100%;
+      padding: 15px;
+      background: #0755a5;
+      color: white;
+      font-size: 15px;
+    }
+
+    #status {
+      display: none;
+      padding: 13px;
+      margin: 15px 0;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #status.show { display: block; }
+
+    #loading {
+      text-align: center;
+      padding: 50px 15px;
+      color: #64748b;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 650px) {
+      header { padding: 15px; }
+      main { margin-top: 18px; }
+      .panel { padding: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>XL HOME</h1>
+    <p>Pengelolaan Informasi Website</p>
+  </div>
+  <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<div id="loading">Memeriksa akses administrator...</div>
+
+<main id="content" class="hidden">
+
+  <section class="panel">
+    <h2>Informasi Website</h2>
+    <p class="muted">
+      Kelola teks dan informasi yang akan ditampilkan pada website publik.
+      Data awal mengikuti isi website saat ini. Perubahan belum ditampilkan
+      kepada pengunjung sampai integrasi publik selesai.
+    </p>
+    <p class="muted" id="accountInfo"></p>
+  </section>
+
+  <section class="panel">
+    <h3>1. Informasi Beranda</h3>
+
+    <div class="field">
+      <label for="heroTitle">Judul utama</label>
+      <input id="heroTitle" type="text">
+    </div>
+
+    <div class="field">
+      <label for="heroHeadline">Kalimat utama</label>
+      <input id="heroHeadline" type="text">
+    </div>
+
+    <div class="field">
+      <label for="heroDescription">Deskripsi Beranda</label>
+      <textarea id="heroDescription"></textarea>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>2. Keunggulan Layanan</h3>
+
+    <div class="field">
+      <label for="benefitsTitle">Judul bagian</label>
+      <input id="benefitsTitle" type="text">
+    </div>
+
+    <div class="field">
+      <label for="benefitsDescription">Deskripsi bagian</label>
+      <textarea id="benefitsDescription"></textarea>
+    </div>
+
+    <div id="benefitsList"></div>
+  </section>
+
+  <section class="panel">
+    <h3>3. Cara Berlangganan</h3>
+
+    <div class="field">
+      <label for="stepsTitle">Judul bagian</label>
+      <input id="stepsTitle" type="text">
+    </div>
+
+    <div class="field">
+      <label for="stepsDescription">Deskripsi bagian</label>
+      <textarea id="stepsDescription"></textarea>
+    </div>
+
+    <div id="stepsList"></div>
+  </section>
+
+  <section class="panel">
+    <h3>4. Persyaratan Pemasangan</h3>
+
+    <div class="field">
+      <label for="requirementsTitle">Judul bagian</label>
+      <input id="requirementsTitle" type="text">
+    </div>
+
+    <div class="field">
+      <label for="requirementsDescription">Deskripsi bagian</label>
+      <textarea id="requirementsDescription"></textarea>
+    </div>
+
+    <div id="requirementsList"></div>
+  </section>
+
+  <div id="status" role="status"></div>
+
+  <button type="button" class="save" id="saveButton" disabled>
+    Simpan dan Publikasikan
+  </button>
+
+  <p class="muted">
+    Pastikan informasi telah diperiksa sebelum disimpan.
+    Data akan disimpan pada dokumen site_content/information.
+  </p>
+
+</main>
+
+<script type="module">
+  import { auth, db } from "../firebase-config.js";
+
+  import {
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+  import {
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+  const ADMIN_ROLES = {
+    "arSQq2KzOqg358SjbjGfKiL6lJo2": {
+      email: "Idooivan1402@gmail.com",
+      role: "Super Admin"
+    },
+    "mYPFkMPLR8TcGPAr6p0ncD3P3Hf2": {
+      email: "arifxlhome234@gmail.com",
+      role: "Admin Klien"
+    }
+  };
+
+  const infoRef = doc(db, "site_content", "information");
+
+  const defaults = {
+    heroTitle: "XL HOME",
+    heroHeadline: "Internet Rumah Cepat, Stabil dan Terjangkau",
+    heroDescription:
+      "Nikmati pilihan koneksi internet fiber optik dan tanpa kabel untuk streaming, gaming, belajar, serta bekerja dari rumah.",
+
+    benefitsTitle:
+      "Internet yang Mendukung Aktivitas di Rumah",
+    benefitsDescription:
+      "Satu koneksi untuk berbagai kebutuhan digital keluarga.",
+
+    benefits: [
+      {
+        title: "Streaming & hiburan",
+        description:
+          "Nikmati hiburan digital dengan pilihan kecepatan yang sesuai kebutuhan."
+      },
+      {
+        title: "Gaming & belajar",
+        description:
+          "Dukung aktivitas belajar dan permainan daring."
+      },
+      {
+        title: "Kerja dari rumah",
+        description:
+          "Terhubung untuk rapat online dan produktivitas sehari-hari."
+      },
+      {
+        title: "Banyak perangkat",
+        description:
+          "Dukung berbagai perangkat dan kebutuhan smart home."
+      }
+    ],
+
+    stepsTitle: "Cara Berlangganan",
+    stepsDescription:
+      "Proses pendaftaran dilakukan melalui tahapan berikut.",
+
+    steps: [
+      {
+        title: "Isi data pelanggan",
+        description:
+          "Lengkapi informasi pendaftaran melalui proses resmi."
+      },
+      {
+        title: "Verifikasi email",
+        description:
+          "Pelanggan melakukan verifikasi melalui email."
+      },
+      {
+        title: "Lakukan pembayaran",
+        description:
+          "Ikuti instruksi pembayaran melalui kanal resmi yang tersedia."
+      },
+      {
+        title: "Jadwalkan pemasangan",
+        description:
+          "Tim terkait membantu proses penjadwalan pemasangan."
+      }
+    ],
+
+    requirementsTitle: "Persyaratan Pemasangan",
+    requirementsDescription:
+      "Siapkan informasi berikut agar proses pendaftaran dan pengecekan lokasi lebih mudah.",
+
+    requirements: [
+      "Foto KTP",
+      "Email aktif",
+      "Nomor HP utama",
+      "Nomor HP alternatif",
+      "Alamat lengkap",
+      "Share location / titik lokasi",
+      "Foto rumah"
+    ]
+  };
+
+  const loading = document.getElementById("loading");
+  const content = document.getElementById("content");
+  const statusBox = document.getElementById("status");
+  const saveButton = document.getElementById("saveButton");
+
+  let currentUser = null;
+  let loadSucceeded = false;
+
+  function showStatus(message) {
+    statusBox.textContent = message;
+    statusBox.classList.add("show");
+  }
+
+  function setValue(id, value) {
+    document.getElementById(id).value = value || "";
+  }
+
+  function renderTextItems(containerId, items, type) {
+    const container = document.getElementById(containerId);
+    container.replaceChildren();
+
+    items.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "repeat-item";
+
+      const heading = document.createElement("div");
+      heading.className = "repeat-title";
+      heading.textContent = type + " " + (index + 1);
+
+      const titleField = document.createElement("div");
+      titleField.className = "field";
+
+      const titleLabel = document.createElement("label");
+      titleLabel.textContent =
+        type === "Persyaratan" ? "Isi persyaratan" : "Judul";
+
+      const titleInput = document.createElement("input");
+      titleInput.className = "item-title";
+      titleInput.type = "text";
+      titleInput.value =
+        typeof item === "string" ? item : (item.title || "");
+
+      titleField.append(titleLabel, titleInput);
+      card.append(heading, titleField);
+
+      if (type !== "Persyaratan") {
+        const descriptionField = document.createElement("div");
+        descriptionField.className = "field";
+
+        const descriptionLabel = document.createElement("label");
+        descriptionLabel.textContent = "Deskripsi";
+
+        const descriptionInput = document.createElement("textarea");
+        descriptionInput.className = "item-description";
+        descriptionInput.value = item.description || "";
+
+        descriptionField.append(
+          descriptionLabel,
+          descriptionInput
+        );
+
+        card.appendChild(descriptionField);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  function renderForm(data) {
+    setValue("heroTitle", data.heroTitle);
+    setValue("heroHeadline", data.heroHeadline);
+    setValue("heroDescription", data.heroDescription);
+
+    setValue("benefitsTitle", data.benefitsTitle);
+    setValue("benefitsDescription", data.benefitsDescription);
+
+    setValue("stepsTitle", data.stepsTitle);
+    setValue("stepsDescription", data.stepsDescription);
+
+    setValue("requirementsTitle", data.requirementsTitle);
+    setValue(
+      "requirementsDescription",
+      data.requirementsDescription
+    );
+
+    renderTextItems(
+      "benefitsList",
+      data.benefits,
+      "Keunggulan"
+    );
+
+    renderTextItems(
+      "stepsList",
+      data.steps,
+      "Langkah"
+    );
+
+    renderTextItems(
+      "requirementsList",
+      data.requirements,
+      "Persyaratan"
+    );
+  }
+
+  function collectItems(containerId, type) {
+    const cards = [
+      ...document.querySelectorAll(
+        "#" + containerId + " .repeat-item"
+      )
+    ];
+
+    return cards.map((card) => {
+      const title =
+        card.querySelector(".item-title").value.trim();
+
+      if (!title) {
+        throw new Error(
+          "Semua judul dan isi daftar " + type +
+          " harus diisi."
+        );
+      }
+
+      if (type === "Persyaratan") {
+        return title;
+      }
+
+      const description =
+        card.querySelector(".item-description").value.trim();
+
+      if (!description) {
+        throw new Error(
+          "Deskripsi " + type + " tidak boleh kosong."
+        );
+      }
+
+      return { title, description };
+    });
+  }
+
+  function collectForm() {
+    const data = {
+      heroTitle: document.getElementById("heroTitle").value.trim(),
+      heroHeadline: document.getElementById("heroHeadline").value.trim(),
+      heroDescription:
+        document.getElementById("heroDescription").value.trim(),
+
+      benefitsTitle:
+        document.getElementById("benefitsTitle").value.trim(),
+      benefitsDescription:
+        document.getElementById("benefitsDescription").value.trim(),
+
+      benefits: collectItems("benefitsList", "Keunggulan"),
+
+      stepsTitle:
+        document.getElementById("stepsTitle").value.trim(),
+      stepsDescription:
+        document.getElementById("stepsDescription").value.trim(),
+
+      steps: collectItems("stepsList", "Langkah"),
+
+      requirementsTitle:
+        document.getElementById("requirementsTitle").value.trim(),
+      requirementsDescription:
+        document.getElementById("requirementsDescription").value.trim(),
+
+      requirements: collectItems(
+        "requirementsList",
+        "Persyaratan"
+      )
+    };
+
+    for (const [key, value] of Object.entries(data)) {
+      if (
+        typeof value === "string" &&
+        !value
+      ) {
+        throw new Error(
+          "Ada informasi yang masih kosong. Periksa kembali seluruh kolom."
+        );
+      }
+    }
+
+    if (
+      data.benefits.length !== 4 ||
+      data.steps.length !== 4 ||
+      data.requirements.length === 0
+    ) {
+      throw new Error(
+        "Pastikan terdapat empat keunggulan, empat langkah, dan minimal satu persyaratan."
+      );
+    }
+
+    return data;
+  }
+
+  async function loadInformation() {
+    saveButton.disabled = true;
+
+    try {
+      const snapshot = await getDoc(infoRef);
+
+      let data = defaults;
+
+      if (snapshot.exists()) {
+        const saved = snapshot.data();
+
+        data = {
+          ...defaults,
+          ...saved,
+          benefits: Array.isArray(saved.benefits)
+            ? saved.benefits : defaults.benefits,
+          steps: Array.isArray(saved.steps)
+            ? saved.steps : defaults.steps,
+          requirements: Array.isArray(saved.requirements)
+            ? saved.requirements : defaults.requirements
+        };
+      }
+
+      renderForm(data);
+      loadSucceeded = true;
+      saveButton.disabled = false;
+
+      showStatus(
+        snapshot.exists()
+          ? "Data informasi website berhasil dimuat dari Firestore."
+          : "Belum ada data tersimpan. Formulir menampilkan informasi awal website."
+      );
+
+    } catch (error) {
+      console.error("Gagal membaca informasi:", error);
+
+      renderForm(defaults);
+      loadSucceeded = false;
+      saveButton.disabled = true;
+
+      showStatus(
+        "Data gagal dibaca dari Firestore. Tombol simpan dinonaktifkan untuk mencegah penimpaan data. Periksa koneksi dan aturan akses."
+      );
+    }
+  }
+
+  saveButton.addEventListener("click", async () => {
+    if (!loadSucceeded || !currentUser) {
+      showStatus(
+        "Data belum berhasil dibaca. Muat ulang halaman sebelum menyimpan."
+      );
+      return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Menyimpan...";
+
+    try {
+      const data = collectForm();
+
+      await setDoc(infoRef, {
+        ...data,
+        published: true,
+        updatedAt: serverTimestamp(),
+        updatedBy: currentUser.email || ""
+      });
+
+      showStatus(
+        "Berhasil! Informasi website sudah disimpan di Firestore. Integrasi ke website publik akan dilakukan pada tahap berikutnya."
+      );
+
+    } catch (error) {
+      console.error("Gagal menyimpan informasi:", error);
+
+      showStatus(
+        error.message || "Gagal menyimpan informasi website."
+      );
+
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Simpan dan Publikasikan";
+    }
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.replace("./");
+      return;
+    }
+
+    const admin = ADMIN_ROLES[user.uid];
+
+    if (!admin) {
+      window.location.replace("./");
+      return;
+    }
+
+    currentUser = user;
+
+    document.getElementById("accountInfo").textContent =
+      "Login sebagai " + admin.email + " — " + admin.role;
+
+    await loadInformation();
+
+    loading.classList.add("hidden");
+    content.classList.remove("hidden");
+  });
+</script>
+
+</body>
+</html>
