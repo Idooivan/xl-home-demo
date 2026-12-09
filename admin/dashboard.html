@@ -481,9 +481,14 @@
         }
 
         if (moduleName === "Promosi dan Harga") {
-          window.location.href = "./promotions.html";
-          return;
-        }
+  window.location.href = "./promotions.html";
+  return;
+}
+
+if (moduleName === "Informasi Website") {
+  window.location.href = "./information.html";
+  return;
+}
 
         document.querySelectorAll(".nav-item")
           .forEach((nav) => nav.classList.remove("active"));
