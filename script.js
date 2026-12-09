@@ -109,7 +109,7 @@ applicationForm?.addEventListener("submit", (event) => {
   const dataConsent =
     document.getElementById("dataConsent")?.checked;
 
-  // Pemeriksaan kelengkapan data
+  // SHARE LOCATION TIDAK WAJIB DIISI
 
   if (
     !customerName ||
@@ -118,15 +118,20 @@ applicationForm?.addEventListener("submit", (event) => {
     !city ||
     !connectionType ||
     !selectedPackage ||
-    !locationLink ||
     !fullAddress ||
     !dataConsent
   ) {
-    alert("Mohon lengkapi seluruh data wajib dan persetujuan.");
+    alert("Mohon lengkapi data wajib dan berikan persetujuan.");
     return;
   }
 
-  // Membuat rangkuman pengajuan
+  // PESAN SHARE LOCATION SESUAI ISIAN PELANGGAN
+
+  const locationMessage = locationLink
+    ? `Share Location: ${locationLink}`
+    : "Share Location: Belum dikirim. Saya akan mengirimkan titik lokasi melalui WhatsApp.";
+
+  // MEMBUAT RANGKUMAN PENGAJUAN
 
   const message = [
     "PENGAJUAN PEMASANGAN XL HOME",
@@ -143,7 +148,7 @@ applicationForm?.addEventListener("submit", (event) => {
     `Jenis koneksi: ${connectionType}`,
     `Paket diminati: ${selectedPackage}`,
     `Alamat lengkap: ${fullAddress}`,
-    `Share Location: ${locationLink}`,
+    locationMessage,
     "",
     "================================",
     "Saya telah menyetujui penerusan data ini kepada Sales XL HOME untuk keperluan konsultasi dan pengecekan pengajuan.",
