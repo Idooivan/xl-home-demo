@@ -1,4 +1,6 @@
 
+import "./promotions-public.js";
+
 import { db } from "./firebase-config.js";
 import {
   doc,
