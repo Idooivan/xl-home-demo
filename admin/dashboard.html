@@ -294,10 +294,6 @@
           📍 Wilayah Pemasaran
         </button>
 
-        <button class="nav-item" data-module="FAQ dan Persyaratan">
-          ❓ FAQ dan Persyaratan
-        </button>
-
         <button class="nav-item" data-module="Administrator">
           🔐 Administrator
         </button>
@@ -363,7 +359,7 @@
               Ubah judul, deskripsi, keunggulan layanan,
               dan informasi halaman website.
             </p>
-            <span class="module-status">Tahap pengembangan</span>
+            <span class="module-status">Pengelolaan tersedia</span>
           </button>
 
           <button class="module" data-module="Wilayah Pemasaran">
@@ -373,27 +369,17 @@
               Kelola informasi wilayah pemasaran
               dan keterangan pengecekan area.
             </p>
-            <span class="module-status">Tahap pengembangan</span>
-          </button>
-
-          <button class="module" data-module="FAQ dan Persyaratan">
-            <div class="module-icon">❓</div>
-            <h3>FAQ dan Persyaratan</h3>
-            <p>
-              Perbarui pertanyaan umum, persyaratan,
-              dan prosedur pendaftaran.
-            </p>
-            <span class="module-status">Tahap pengembangan</span>
+            <span class="module-status">Pengelolaan tersedia</span>
           </button>
 
           <button class="module" data-module="Administrator">
             <div class="module-icon">🔐</div>
             <h3>Administrator</h3>
             <p>
-              Lihat informasi akun dan peran
-              administrator website.
+              Lihat daftar akun, peran, dan pengaturan
+              akses administrator website.
             </p>
-            <span class="module-status">Tahap pengembangan</span>
+            <span class="module-status">Pengelolaan tersedia</span>
           </button>
 
         </section>
@@ -476,24 +462,29 @@
         const moduleName = item.dataset.module;
 
         if (moduleName === "Paket Internet") {
-  window.location.href = "./packages.html";
-  return;
-}
+          window.location.href = "./packages.html";
+          return;
+        }
 
-if (moduleName === "Promosi dan Harga") {
-  window.location.href = "./promotions.html";
-  return;
-}
+        if (moduleName === "Promosi dan Harga") {
+          window.location.href = "./promotions.html";
+          return;
+        }
 
-if (moduleName === "Informasi Website") {
-  window.location.href = "./information.html";
-  return;
-}
+        if (moduleName === "Informasi Website") {
+          window.location.href = "./information.html";
+          return;
+        }
 
-if (moduleName === "Wilayah Pemasaran") {
-  window.location.href = "./areas.html";
-  return;
-}
+        if (moduleName === "Wilayah Pemasaran") {
+          window.location.href = "./areas.html";
+          return;
+        }
+
+        if (moduleName === "Administrator") {
+          window.location.href = "./administrator.html";
+          return;
+        }
 
         document.querySelectorAll(".nav-item")
           .forEach((nav) => nav.classList.remove("active"));
