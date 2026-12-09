@@ -408,114 +408,100 @@
     </div>
   </div>
 
-  <script type="module">
-    import { auth } from "../firebase-config.js";
 
-    import {
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+<script type="module">
+  import { auth } from "../firebase-config.js";
 
-    const ADMIN_ROLES = {
-      "arSQq2KzOqg358SjbjGfKiL6lJo2": {
-        email: "Idooivan1402@gmail.com",
-        role: "Super Admin"
-      },
-      "mYPFkMPLR8TcGPAr6p0ncD3P3Hf2": {
-        email: "arifxlhome234@gmail.com",
-        role: "Admin Klien"
-      }
-    };
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-    const loading = document.getElementById("loading");
-    const dashboard = document.getElementById("dashboard");
-    const accountEmail = document.getElementById("accountEmail");
-    const accountRole = document.getElementById("accountRole");
-    const notice = document.getElementById("notice");
+  const ADMIN_ROLES = {
+    "arSQq2KzOqg358SjbjGfKiL6lJo2": {
+      email: "Idooivan1402@gmail.com",
+      role: "Super Admin"
+    },
+    "mYPFkMPLR8TcGPAr6p0ncD3P3Hf2": {
+      email: "arifxlhome234@gmail.com",
+      role: "Admin Klien"
+    }
+  };
 
-    function showNotice(message) {
-      notice.textContent = message;
-      notice.classList.add("show");
-      notice.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
+  const loading = document.getElementById("loading");
+  const dashboard = document.getElementById("dashboard");
+  const accountEmail = document.getElementById("accountEmail");
+  const accountRole = document.getElementById("accountRole");
+  const notice = document.getElementById("notice");
+
+  function showNotice(message) {
+    notice.textContent = message;
+    notice.classList.add("show");
+    notice.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.replace("./");
+      return;
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        window.location.replace("./");
-        return;
-      }
+    const admin = ADMIN_ROLES[user.uid];
 
-      const admin = ADMIN_ROLES[user.uid];
+    if (!admin) {
+      await signOut(auth);
+      window.location.replace("./");
+      return;
+    }
 
-      if (!admin) {
-        await signOut(auth);
-        window.location.replace("./");
-        return;
-      }
+    accountEmail.textContent = user.email || admin.email;
+    accountRole.textContent = admin.role;
 
-      accountEmail.textContent = user.email || admin.email;
-      accountRole.textContent = admin.role;
-
-      loading.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-    });
-
-    document.getElementById("logoutButton")
-      .addEventListener("click", async () => {
-        await signOut(auth);
-        window.location.replace("./");
-      });
-
-    
-document.querySelectorAll("[data-module]")
-  .forEach((item) => {
-    item.addEventListener("click", () => {
-      const moduleName = item.dataset.module;
-
-      // Arahkan langsung ke halaman Paket Internet
-      if (moduleName === "Paket Internet") {
-        window.location.href = "packages.html";
-        return;
-      }
-
-      document.querySelectorAll(".nav-item")
-        .forEach((nav) => nav.classList.remove("active"));
-
-      document.querySelectorAll(".nav-item")
-        .forEach((nav) => {
-          if (nav.dataset.module === moduleName) {
-            nav.classList.add("active");
-          }
-        });
-
-      if (moduleName === "Beranda") {
-        notice.classList.remove("show");
-        return;
-      }
-
-      showNotice(
-        "Modul " + moduleName +
-        " sedang disiapkan. Data website belum diubah."
-      );
-    });
+    loading.classList.add("hidden");
+    dashboard.classList.remove("hidden");
   });
 
+  document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.replace("./");
+    });
 
-          if (moduleName === "Beranda") {
-            notice.classList.remove("show");
-            return;
-          }
+  document.querySelectorAll("[data-module]")
+    .forEach((item) => {
+      item.addEventListener("click", () => {
+        const moduleName = item.dataset.module;
 
-          showNotice(
-            "Modul " + moduleName +
-            " sedang disiapkan. Data website belum diubah."
-          );
-        });
+        if (moduleName === "Paket Internet") {
+          window.location.href = "./packages.html";
+          return;
+        }
+
+        document.querySelectorAll(".nav-item")
+          .forEach((nav) => nav.classList.remove("active"));
+
+        document.querySelectorAll(".nav-item")
+          .forEach((nav) => {
+            if (nav.dataset.module === moduleName) {
+              nav.classList.add("active");
+            }
+          });
+
+        if (moduleName === "Beranda") {
+          notice.classList.remove("show");
+          return;
+        }
+
+        showNotice(
+          "Modul " + moduleName +
+          " sedang disiapkan. Data website belum diubah."
+        );
       });
-  </script>
+    });
+</script>
 
 </body>
 </html>
