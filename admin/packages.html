@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Paket Internet | XL HOME Admin</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #0755a5;
+      color: white;
+      padding: 17px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 5px 0 0; font-size: 12px; }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      border: 1px solid #ffffff80;
+      border-radius: 7px;
+      padding: 10px 13px;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+
+    .intro, .panel {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 { margin-top: 0; font-size: 21px; }
+    h3 { margin: 0; font-size: 17px; }
+
+    .muted {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .package-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr 1.4fr auto auto;
+      gap: 10px;
+      align-items: end;
+      padding: 15px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #475569;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .active-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .active-field input {
+      width: 19px;
+      height: 19px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add {
+      margin-top: 15px;
+      background: #eaf3ff;
+      color: #0755a5;
+    }
+
+    .delete {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 10px;
+    }
+
+    .save {
+      width: 100%;
+      margin-top: 10px;
+      padding: 15px;
+      background: #0755a5;
+      color: white;
+      font-size: 15px;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #status {
+      padding: 13px;
+      margin: 15px 0;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    #status.show { display: block; }
+    #loading { text-align: center; padding: 50px 15px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 700px) {
+      .package-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .active-field {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+
+      .delete {
+        align-self: end;
+      }
+
+      main { margin-top: 18px; }
+      .intro, .panel { padding: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <h1>XL HOME</h1>
+      <p>Pengelolaan Paket Internet</p>
+    </div>
+    <a class="back" href="dashboard.html">← Dashboard</a>
+  </header>
+
+  <div id="loading">Memeriksa akses administrator...</div>
+
+  <main id="content" class="hidden">
+
+    <section class="intro">
+      <h2>Pengelolaan Paket Internet</h2>
+      <p class="muted">
+        Kelola paket FWA dan FTTH. Harga disimpan sebagai angka Rupiah
+        tanpa titik atau simbol mata uang. Paket yang tidak aktif
+        tidak akan ditampilkan kepada pengunjung setelah integrasi website.
+      </p>
+      <p class="muted" id="accountInfo"></p>
+    </section>
+
+    <section class="panel">
+      <h3>Paket FWA — Internet Tanpa Kabel</h3>
+      <p class="muted">Atur kecepatan, harga, dan periode berlangganan.</p>
+      <div id="fwaList"></div>
+      <button type="button" class="add" id="addFwa">
+        + Tambah Paket FWA
+      </button>
+    </section>
+
+    <section class="panel">
+      <h3>Paket FTTH — Fiber Optik</h3>
+      <p class="muted">Atur paket fiber optik dengan periode pembayaran.</p>
+      <div id="ftthList"></div>
+      <button type="button" class="add" id="addFtth">
+        + Tambah Paket FTTH
+      </button>
+    </section>
+
+    <div id="status" role="status"></div>
+
+    <button type="button" class="save" id="saveButton">
+      Simpan dan Publikasikan Paket
+    </button>
+
+    <p class="muted">
+      Penyimpanan dilakukan ke Firestore. Website utama akan dihubungkan
+      untuk membaca paket yang dipublikasikan pada tahap integrasi berikutnya.
+    </p>
+
+  </main>
+
+  <script type="module">
+    import { auth, db } from "../firebase-config.js";
+
+    import {
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+    const ADMIN_ROLES = {
+      "arSQq2KzOqg358SjbjGfKiL6lJo2": {
+        email: "Idooivan1402@gmail.com",
+        role: "Super Admin"
+      },
+      "mYPFkMPLR8TcGPAr6p0ncD3P3Hf2": {
+        email: "arifxlhome234@gmail.com",
+        role: "Admin Klien"
+      }
+    };
+
+    const packageRef = doc(db, "site_content", "packages");
+
+    const defaultFwa = [
+      { speedMbps: 100, price: 243090, period: "1 bulan", active: true },
+      { speedMbps: 100, price: 877000, period: "4 bulan", active: true },
+      { speedMbps: 100, price: 1215450, period: "6 bulan", active: true },
+      { speedMbps: 100, price: 2187810, period: "12 bulan", active: true },
+      { speedMbps: 50, price: 1104450, period: "6 bulan", active: true },
+      { speedMbps: 50, price: 1988000, period: "12 bulan", active: true }
+    ];
+
+    const defaultFtth = [
+      { speedMbps: 250, price: 254190, period: "1 bulan", active: true },
+      { speedMbps: 300, price: 265290, period: "1 bulan", active: true },
+      { speedMbps: 400, price: 331890, period: "1 bulan", active: true },
+      { speedMbps: 500, price: 442890, period: "1 bulan", active: true }
+    ];
+
+    const loading = document.getElementById("loading");
+    const content = document.getElementById("content");
+    const statusBox = document.getElementById("status");
+    const saveButton = document.getElementById("saveButton");
+
+    let currentUser = null;
+
+    function showStatus(message) {
+      statusBox.textContent = message;
+      statusBox.classList.add("show");
+    }
+
+    function escapeValue(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function renderRows(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "package-row";
+
+        row.innerHTML = `
+          <div class="field">
+            <label>Kecepatan (Mbps)</label>
+            <input type="number" min="1" step="1"
+              class="speed" value="${escapeValue(item.speedMbps)}" required>
+          </div>
+
+          <div class="field">
+            <label>Harga (Rupiah)</label>
+            <input type="number" min="1" step="1"
+              class="price" value="${escapeValue(item.price)}" required>
+          </div>
+
+          <div class="field">
+            <label>Periode</label>
+            <input type="text" class="period"
+              value="${escapeValue(item.period)}"
+              placeholder="Contoh: 6 bulan" required>
+          </div>
+
+          <label class="active-field">
+            <input type="checkbox" class="active"
+              ${item.active !== false ? "checked" : ""}>
+            Aktif
+          </label>
+
+          <button type="button" class="delete">Hapus</button>
+        `;
+
+        row.querySelector(".delete").addEventListener("click", () => {
+          row.remove();
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function addRow(containerId) {
+      const container = document.getElementById(containerId);
+      const row = document.createElement("div");
+      row.className = "package-row";
+
+      row.innerHTML = `
+        <div class="field">
+          <label>Kecepatan (Mbps)</label>
+          <input type="number" min="1" step="1" class="speed" required>
+        </div>
+
+        <div class="field">
+          <label>Harga (Rupiah)</label>
+          <input type="number" min="1" step="1" class="price" required>
+        </div>
+
+        <div class="field">
+          <label>Periode</label>
+          <input type="text" class="period"
+            placeholder="Contoh: 6 bulan" required>
+        </div>
+
+        <label class="active-field">
+          <input type="checkbox" class="active" checked>
+          Aktif
+        </label>
+
+        <button type="button" class="delete">Hapus</button>
+      `;
+
+      row.querySelector(".delete").addEventListener("click", () => {
+        row.remove();
+      });
+
+      container.appendChild(row);
+    }
+
+    function collectRows(containerId) {
+      const rows = [
+        ...document.querySelectorAll(`#${containerId} .package-row`)
+      ];
+
+      return rows.map((row) => {
+        const speed = Number(row.querySelector(".speed").value);
+        const price = Number(row.querySelector(".price").value);
+        const period = row.querySelector(".period").value.trim();
+
+        if (
+          !Number.isInteger(speed) || speed <= 0 ||
+          !Number.isFinite(price) || price <= 0 ||
+          !period
+        ) {
+          throw new Error("Periksa kembali kecepatan, harga, dan periode paket.");
+        }
+
+        return {
+          speedMbps: speed,
+          price: price,
+          period: period,
+          active: row.querySelector(".active").checked
+        };
+      });
+    }
+
+    async function loadPackages() {
+      try {
+        const snapshot = await getDoc(packageRef);
+
+        if (snapshot.exists()) {
+          const data = snapshot.data();
+          renderRows("fwaList", data.fwa || []);
+          renderRows("ftthList", data.ftth || []);
+        } else {
+          renderRows("fwaList", defaultFwa);
+          renderRows("ftthList", defaultFtth);
+        }
+      } catch (error) {
+        console.error(error);
+        showStatus(
+          "Gagal membaca data Firestore. Periksa koneksi dan aturan akses database."
+        );
+        renderRows("fwaList", defaultFwa);
+        renderRows("ftthList", defaultFtth);
+      }
+    }
+
+    document.getElementById("addFwa").addEventListener("click", () => {
+      addRow("fwaList");
+    });
+
+    document.getElementById("addFtth").addEventListener("click", () => {
+      addRow("ftthList");
+    });
+
+    saveButton.addEventListener("click", async () => {
+      saveButton.disabled = true;
+      saveButton.textContent = "Menyimpan...";
+
+      try {
+        const fwa = collectRows("fwaList");
+        const ftth = collectRows("ftthList");
+
+        if (fwa.length === 0 || ftth.length === 0) {
+          throw new Error("Minimal harus tersedia satu paket FWA dan satu paket FTTH.");
+        }
+
+        await setDoc(packageRef, {
+          published: true,
+          fwa,
+          ftth,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentUser.email || ""
+        });
+
+        showStatus(
+          "Berhasil! Data paket FWA dan FTTH sudah tersimpan dan ditandai dipublikasikan di Firestore."
+        );
+
+      } catch (error) {
+        console.error(error);
+        showStatus(error.message || "Gagal menyimpan data paket.");
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Simpan dan Publikasikan Paket";
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace("./");
+        return;
+      }
+
+      const admin = ADMIN_ROLES[user.uid];
+
+      if (!admin) {
+        window.location.replace("./");
+        return;
+      }
+
+      currentUser = user;
+      document.getElementById("accountInfo").textContent =
+        "Login sebagai " + admin.email + " — " + admin.role;
+
+      await loadPackages();
+
+      loading.classList.add("hidden");
+      content.classList.remove("hidden");
+    });
+  </script>
+
+</body>
+</html>
