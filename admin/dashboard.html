@@ -8,9 +8,7 @@
   <title>Dashboard Admin | XL HOME</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -29,16 +27,8 @@
       gap: 15px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 21px;
-    }
-
-    .brand p {
-      margin: 5px 0 0;
-      font-size: 12px;
-      opacity: 0.85;
-    }
+    .brand h1 { margin: 0; font-size: 21px; }
+    .brand p { margin: 5px 0 0; font-size: 12px; opacity: .85; }
 
     .logout {
       border: 1px solid rgba(255,255,255,.5);
@@ -99,10 +89,7 @@
       min-width: 0;
     }
 
-    .welcome h2 {
-      margin: 0;
-      font-size: 25px;
-    }
+    .welcome h2 { margin: 0; font-size: 25px; }
 
     .welcome p {
       margin: 8px 0 24px;
@@ -150,6 +137,13 @@
       margin: 0 0 15px;
     }
 
+    .section-description {
+      color: #64748b;
+      font-size: 13px;
+      margin: -7px 0 20px;
+      line-height: 1.6;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -164,7 +158,7 @@
       text-align: left;
       cursor: pointer;
       transition: .2s;
-      min-height: 145px;
+      min-height: 155px;
     }
 
     .module:hover {
@@ -209,9 +203,7 @@
       line-height: 1.5;
     }
 
-    .notice.show {
-      display: block;
-    }
+    .notice.show { display: block; }
 
     .footer {
       margin-top: 35px;
@@ -226,18 +218,11 @@
       color: #64748b;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     @media (max-width: 700px) {
-      .topbar {
-        padding: 15px;
-      }
-
-      .layout {
-        display: block;
-      }
+      .topbar { padding: 15px; }
+      .layout { display: block; }
 
       .sidebar {
         width: 100%;
@@ -249,9 +234,7 @@
         gap: 5px;
       }
 
-      .sidebar-title {
-        display: none;
-      }
+      .sidebar-title { display: none; }
 
       .nav-item {
         width: auto;
@@ -260,17 +243,9 @@
         font-size: 12px;
       }
 
-      .main {
-        padding: 22px 15px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .welcome h2 {
-        font-size: 21px;
-      }
+      .main { padding: 22px 15px; }
+      .grid { grid-template-columns: 1fr; }
+      .welcome h2 { font-size: 21px; }
     }
   </style>
 </head>
@@ -299,7 +274,7 @@
       <aside class="sidebar">
         <div class="sidebar-title">MENU UTAMA</div>
 
-        <button class="nav-item active" data-module="Beranda Dashboard">
+        <button class="nav-item active" data-module="Beranda">
           🏠 Beranda
         </button>
 
@@ -311,12 +286,16 @@
           🏷️ Promosi dan Harga
         </button>
 
-        <button class="nav-item" data-module="Konten Website">
-          📝 Konten Website
+        <button class="nav-item" data-module="Informasi Website">
+          📝 Informasi Website
         </button>
 
-        <button class="nav-item" data-module="Data Calon Pelanggan">
-          👥 Calon Pelanggan
+        <button class="nav-item" data-module="Wilayah Pemasaran">
+          📍 Wilayah Pemasaran
+        </button>
+
+        <button class="nav-item" data-module="FAQ dan Persyaratan">
+          ❓ FAQ dan Persyaratan
         </button>
 
         <button class="nav-item" data-module="Administrator">
@@ -328,7 +307,9 @@
 
         <section class="welcome">
           <h2>Dashboard Administrator</h2>
-          <p>Selamat datang di pusat pengelolaan website XL HOME.</p>
+          <p>
+            Pusat pengelolaan informasi dan pemasaran website XL HOME.
+          </p>
         </section>
 
         <section class="account-card">
@@ -340,54 +321,79 @@
 
           <div>
             <div class="account-label">STATUS AKUN</div>
-            <strong style="color:#15803d">● Terautentikasi</strong>
+            <strong style="color:#15803d">
+              ● Terautentikasi
+            </strong>
           </div>
         </section>
 
-        <h3 class="section-title">Menu Pengelolaan</h3>
+        <h3 class="section-title">Pengelolaan Website</h3>
+
+        <p class="section-description">
+          Kelola paket internet, harga, promosi, dan informasi
+          yang ditampilkan kepada calon pelanggan.
+        </p>
 
         <section class="grid">
 
           <button class="module" data-module="Paket Internet">
             <div class="module-icon">📦</div>
             <h3>Paket Internet</h3>
-            <p>Pengelolaan paket FWA dan FTTH.</p>
-            <span class="module-status">Modul belum diaktifkan</span>
+            <p>
+              Tambah, ubah, aktifkan, atau nonaktifkan
+              paket FWA dan FTTH.
+            </p>
+            <span class="module-status">Tahap pengembangan</span>
           </button>
 
           <button class="module" data-module="Promosi dan Harga">
             <div class="module-icon">🏷️</div>
             <h3>Promosi dan Harga</h3>
-            <p>Pengelolaan harga, promo, dan penawaran.</p>
-            <span class="module-status">Modul belum diaktifkan</span>
+            <p>
+              Perbarui harga, periode berlangganan,
+              promo, dan penawaran.
+            </p>
+            <span class="module-status">Tahap pengembangan</span>
           </button>
 
-          <button class="module" data-module="Konten Website">
+          <button class="module" data-module="Informasi Website">
             <div class="module-icon">📝</div>
-            <h3>Konten Website</h3>
-            <p>Pengelolaan informasi dan konten halaman website.</p>
-            <span class="module-status">Modul belum diaktifkan</span>
+            <h3>Informasi Website</h3>
+            <p>
+              Ubah judul, deskripsi, keunggulan layanan,
+              dan informasi halaman website.
+            </p>
+            <span class="module-status">Tahap pengembangan</span>
           </button>
 
-          <button class="module" data-module="Data Calon Pelanggan">
-            <div class="module-icon">👥</div>
-            <h3>Data Calon Pelanggan</h3>
-            <p>Melihat dan mengelola data pendaftaran pelanggan.</p>
-            <span class="module-status">Modul belum diaktifkan</span>
+          <button class="module" data-module="Wilayah Pemasaran">
+            <div class="module-icon">📍</div>
+            <h3>Wilayah Pemasaran</h3>
+            <p>
+              Kelola informasi wilayah pemasaran
+              dan keterangan pengecekan area.
+            </p>
+            <span class="module-status">Tahap pengembangan</span>
+          </button>
+
+          <button class="module" data-module="FAQ dan Persyaratan">
+            <div class="module-icon">❓</div>
+            <h3>FAQ dan Persyaratan</h3>
+            <p>
+              Perbarui pertanyaan umum, persyaratan,
+              dan prosedur pendaftaran.
+            </p>
+            <span class="module-status">Tahap pengembangan</span>
           </button>
 
           <button class="module" data-module="Administrator">
             <div class="module-icon">🔐</div>
             <h3>Administrator</h3>
-            <p>Informasi akun dan administrasi pengguna.</p>
-            <span class="module-status">Modul belum diaktifkan</span>
-          </button>
-
-          <button class="module" data-module="Pengaturan Sistem">
-            <div class="module-icon">⚙️</div>
-            <h3>Pengaturan Sistem</h3>
-            <p>Informasi dan pengaturan dasar administrasi.</p>
-            <span class="module-status">Modul belum diaktifkan</span>
+            <p>
+              Lihat informasi akun dan peran
+              administrator website.
+            </p>
+            <span class="module-status">Tahap pengembangan</span>
           </button>
 
         </section>
@@ -430,6 +436,10 @@
     function showNotice(message) {
       notice.textContent = message;
       notice.classList.add("show");
+      notice.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
     }
 
     onAuthStateChanged(auth, async (user) => {
@@ -467,20 +477,21 @@
           document.querySelectorAll(".nav-item")
             .forEach((nav) => nav.classList.remove("active"));
 
-          if (item.classList.contains("nav-item")) {
-            item.classList.add("active");
-          } else {
-            document.querySelectorAll(".nav-item")
-              .forEach((nav) => {
-                if (nav.dataset.module === moduleName) {
-                  nav.classList.add("active");
-                }
-              });
+          document.querySelectorAll(".nav-item")
+            .forEach((nav) => {
+              if (nav.dataset.module === moduleName) {
+                nav.classList.add("active");
+              }
+            });
+
+          if (moduleName === "Beranda") {
+            notice.classList.remove("show");
+            return;
           }
 
           showNotice(
             "Modul " + moduleName +
-            " belum diaktifkan. Fitur akan dihubungkan secara bertahap."
+            " sedang disiapkan. Data website belum diubah."
           );
         });
       });
